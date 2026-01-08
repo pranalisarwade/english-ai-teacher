@@ -1,0 +1,198 @@
+:root{
+	--bg-1:#07101a;
+	--bg-2:#0b1420;
+	--card:#0f1724;
+	--muted:#9aa6b2;
+	--accent-1:#90e6c9; /* soft teal */
+	--accent-2:#9bbcff; /* soft blue */
+	--accent-3:#ffd9a6; /* soft warm */
+	--glass: rgba(255,255,255,0.03);
+	--soft-shadow: 0 12px 30px rgba(2,6,23,0.45);
+} 
+
+/* Card header and titles */
+.header-card{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 14px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008)); border:1px solid rgba(255,255,255,0.02) }
+.header-left .header-title{ font-weight:700; color:var(--accent-2); font-size:14px }
+.header-left .small-muted{ color:var(--muted); font-size:13px }
+.header-right{ display:flex; gap:8px; align-items:center }
+.card-title{ margin:0 0 8px 0; font-size:16px; color:var(--accent-2); font-weight:700 }
+.progress-card{ padding:14px; border-radius:12px }
+.progress-row{ display:flex; justify-content:space-between; align-items:center; gap:12px }
+.progress-left{ flex:1 }
+.progress-right{ width:140px; text-align:right }
+.progress-right .streak{ font-weight:700; font-size:18px; color:var(--accent-1) }
+.small-muted{ color:var(--muted); font-size:13px }
+.sr-only{ position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden }
+
+/* Slightly lighter card shadows and spacing */
+.card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:var(--soft-shadow); }
+
+/* Tune button and form spacing for header */
+.header-card .level-select{ min-width:140px }
+.header-card .small{ min-width:160px }
+
+@media (max-width:640px){
+	.header-card{ flex-direction:column; align-items:stretch }
+	.progress-row{ flex-direction:column; align-items:stretch }
+	.progress-right{ text-align:left; width:auto; margin-top:12px }
+}
+
+
+*{box-sizing:border-box}
+body{
+	margin:0;
+	font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+	color:#e6eef6;
+	-webkit-font-smoothing:antialiased;
+	padding:28px;
+}
+
+.app-container{ max-width:900px; margin:0 auto; }
+.app-header{ text-align:left; margin-bottom:18px; }
+.app-header h1{ margin:0; font-size:28px; color:var(--accent-1); letter-spacing:0.4px }
+.subtitle{ margin:6px 0 0; color:var(--muted); font-size:14px }
+
+.card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+			 border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:var(--soft-shadow); }
+
+.input-card{ border:1px solid rgba(255,255,255,0.03); padding-bottom:12px }
+.feedback-card{ border-left:4px solid var(--accent-2); margin-top:6px; padding-top:10px; box-shadow: none }
+
+/* make the feedback card stand out when present */
+#feedback-card{ box-shadow:0 12px 30px rgba(2,6,23,0.55); margin-top:6px }
+
+/* Ensure the feedback sits visually close to the input */
+.input-card + #feedback-card{ margin-top:8px }
+
+
+/* Progress note styling */
+.progress-note{ margin:12px 0 10px 0; padding:10px; background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008)); border-radius:10px; border:1px solid rgba(255,255,255,0.02) }
+.progress-note .note-text{ margin:8px 0; color:var(--muted); font-size:14px }
+.progress-note .suggested .topic{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#041122; padding:6px 8px; border-radius:999px; font-weight:700; margin-left:8px }
+
+/* Next step panel */
+.next-step-panel{ margin:14px 0; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.02); background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008)) }
+.next-step-panel .next-concept{ font-size:15px; color:var(--accent-2); margin-bottom:8px; font-weight:700 }
+.next-step-panel .next-challenge{ font-size:14px; color:var(--muted); margin-bottom:8px }
+.next-step-panel .next-motivation{ font-size:13px; color:var(--accent-1) }
+
+/* Progress-card detail adjustments */
+.progress-card .streak{ font-weight:700; font-size:18px; color:var(--accent-1) }
+.progress-card .mistake-list{ margin-top:8px; font-size:13px; color:var(--muted) }
+.progress-card .strength-list{ margin-top:8px; font-size:13px; color:var(--accent-2) }
+
+
+
+label.label{ display:block; color:var(--muted); font-weight:600; margin-bottom:8px }
+textarea{
+	width:100%; min-height:160px; resize:vertical; font-size:18px; padding:14px 16px; line-height:1.6;
+	border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); color:var(--accent-2);
+}
+
+/* clearer separation between input area and toolset */
+.form-separator{ height:8px }
+
+
+.level-select{ width:100%; padding:10px 12px; border-radius:10px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015)); color:var(--bg-1); font-weight:700; border:1px solid rgba(255,255,255,0.04); -webkit-appearance:none; -moz-appearance:none; appearance:none; }
+.level-select option{ background:transparent; color:#e6eef6 }
+/* Improve visible contrast for the select in different states */
+.level-select:focus{ outline:2px solid rgba(122,242,216,0.12); outline-offset:2px }
+.level-select:hover{ filter:brightness(1.03) }
+/* Add a small chevron indicator on wide screens */
+.level-select{ background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position:calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px); background-size:6px 6px,6px 6px; background-repeat:no-repeat, no-repeat; padding-right:36px }
+
+.btn{ padding:10px 16px; border-radius:10px; border:0; cursor:pointer; font-weight:600; background:transparent; color:inherit; transition:all 160ms ease }
+.btn.primary{ background: linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#041122; box-shadow:0 6px 18px rgba(113,187,255,0.08) }
+
+/* Form layout helpers */
+.form-left{ flex:1 }
+.form-right{ width:160px; padding-left:12px; display:flex; flex-direction:column; gap:8px; align-items:flex-end }
+.full-width{ width:100% }
+.full-button{ width:100% }
+.mt-10{ margin-top:10px }
+
+.btn:not(.primary):hover{ transform:translateY(-1px); opacity:0.96 }
+
+
+
+/* Conversation-mode styles */
+.row{ display:flex; gap:12px; align-items:flex-end }
+.chat-container{ margin-top:14px; padding:14px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px }
+.bubble{ max-width:90%; padding:12px 16px; border-radius:16px; margin:10px 0; display:inline-block; line-height:1.6; word-break:break-word; font-size:16px }
+.bubble.user{ margin-left:auto; background:linear-gradient(90deg, rgba(110,168,255,0.12), rgba(110,168,255,0.06)); color:var(--accent-2); text-align:right }
+.bubble.assistant{ margin-right:auto; background:linear-gradient(90deg, rgba(122,242,216,0.06), rgba(122,242,216,0.03)); color:var(--accent-1) }
+
+/* readably sized feedback text */
+.feedback-card p, .feedback-card .tip, .feedback-card .enc, .feedback-card .explanation{ font-size:16px; line-height:1.7; margin:8px 0 }
+.corrected{ background: linear-gradient(90deg, rgba(40,200,120,0.08), rgba(40,200,120,0.04)); padding:14px; border-radius:10px; color:#bff3d6; border:1px solid rgba(40,200,120,0.12); font-weight:700 }
+
+.mini-input{ flex:1; padding:9px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:var(--glass); color:inherit }
+
+/* Conversation toggle switch */
+.switch{ position:relative; display:inline-block; width:46px; height:26px }
+.switch input{ display:none }
+.slider{ position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:rgba(255,255,255,0.04); border-radius:26px }
+.slider:before{ position:absolute; content:""; height:20px; width:20px; left:3px; top:3px; background:white; border-radius:50%; transition:transform 180ms ease }
+.switch input:checked + .slider{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)) }
+.switch input:checked + .slider:before{ transform:translateX(20px) }
+
+
+.section-title{ margin:0 0 12px 0; color:var(--accent-2); font-size:18px }
+.feedback-row{ margin-bottom:12px }
+.small-title{ margin:0 0 6px 0; color:var(--muted); font-size:13px; display:flex; align-items:center; gap:8px }
+.icon{ opacity:0.9 }
+.corrected{ background: linear-gradient(90deg, rgba(40,200,120,0.08), rgba(40,200,120,0.04)); padding:12px; border-radius:8px; color:#bff3d6; border:1px solid rgba(40,200,120,0.12) }
+.natural{ background:rgba(110,168,255,0.04); padding:10px; border-radius:8px; color:var(--accent-2); }
+.explanation, .tip, .enc{ background:rgba(255,255,255,0.02); padding:10px; border-radius:8px; color:var(--muted) }
+
+.mistake{ background: linear-gradient(90deg, rgba(255,230,130,0.12), rgba(255,230,130,0.06)); color:#fff0b8; border:1px solid rgba(255,200,60,0.12) }
+
+.two-col{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+
+.raw{ white-space:pre-wrap; color:var(--muted); background:rgba(255,255,255,0.02); padding:12px; border-radius:8px }
+
+.badge{ display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700; font-size:13px }
+.level-badge{ color:#041122 }
+.level-badge.level-beginner{ background: linear-gradient(90deg,#ffd97a,#ffb74d) }
+.level-badge.level-intermediate{ background: linear-gradient(90deg,#7af2d8,#6ea8ff) }
+.level-badge.level-advanced{ background: linear-gradient(90deg,#c39bff,#6ea8ff) }
+
+.level-progress{ margin-top:12px; display:block; gap:10px }
+.progress-label{ color:var(--muted); margin-bottom:6px; font-weight:600 }
+.progress-bar{ background:rgba(255,255,255,0.02); height:10px; border-radius:999px; overflow:hidden }
+.progress-fill{ height:100%; background:linear-gradient(90deg, rgba(122,242,216,0.9), rgba(110,168,255,0.9)); transition:width 600ms cubic-bezier(.2,.9,.3,1) }
+.progress-fill.beginner{ width:20% }
+.progress-fill.intermediate{ width:55% }
+.progress-fill.advanced{ width:85% }
+
+.motivation{ margin-top:18px; text-align:center; color:var(--muted); font-size:13px }
+
+.mock-banner{ margin-top:12px; padding:10px 12px; border-radius:10px; background: linear-gradient(90deg, rgba(255,203,107,0.08), rgba(255,255,255,0.02)); color:#ffdca3; border:1px solid rgba(255,180,60,0.08); font-size:13px }
+
+.celebrate-banner{ margin-top:12px; padding:10px 12px; border-radius:10px; background: linear-gradient(90deg, rgba(122,242,216,0.12), rgba(110,168,255,0.06)); color:#bff3d6; border:1px solid rgba(122,242,216,0.12); font-weight:700; display:inline-block; animation:pop 700ms ease }
+.gentle-banner{ margin-top:8px; padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.02); color:var(--muted); }
+
+@keyframes pop{ 0%{ transform:scale(.9); opacity:0 } 60%{ transform:scale(1.05); opacity:1 } 100%{ transform:scale(1); opacity:1 } }
+
+.highlight-pulse{ box-shadow: 0 0 0 rgba(122,242,216,0.0); animation: pulse 1400ms ease both }
+@keyframes pulse{ 0%{ box-shadow:0 0 0 rgba(122,242,216,0.0) } 50%{ box-shadow:0 8px 26px rgba(122,242,216,0.14) } 100%{ box-shadow:0 0 0 rgba(122,242,216,0.0) } }
+
+/* button hover and micro-feedback */
+.btn.primary:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(110,168,255,0.12) }
+.btn.primary{ transition:all 220ms ease }
+
+@media (max-width:640px){
+	.two-col{ grid-template-columns:1fr }
+	.app-container{ padding:0 12px }
+	.app-header h1{ font-size:22px }
+	/* Stack inputs nicely on small screens */
+	.row{ flex-direction:column; align-items:stretch }
+	.form-right{ align-items:stretch; width:100%; padding-left:0 }
+	.form-right .full-button{ margin-top:6px }
+	.bubble{ max-width:100% }
+	textarea{ min-height:100px }
+}
+
+/* small accessibility focus styles */
+textarea:focus, .btn:focus{ outline:2px solid rgba(122,242,216,0.12); outline-offset:2px }
